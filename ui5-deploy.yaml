@@ -1,0 +1,25 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: z803flight
+type: application
+builder:
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**
+  customTasks:
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          url: https://7ab63f61-d9c7-4bcf-9057-beead39881c1.abap.us10.hana.ondemand.com
+          scp: true
+        app:
+          name: Z803FLIGHT
+          description: RAP Z803 FLIGHT
+          package: Z803_S4D430
+          transport: TRLK903230
+        exclude:
+          - /test/
